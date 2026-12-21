@@ -14,8 +14,8 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version-file: go.mod
       - name: Compile circuits
@@ -26,13 +26,13 @@ jobs:
       - name: Artifacts reproducible
         run: git diff --exit-code --stat -- artifacts/
       - name: Describe version
-        uses: choffmeister/git-describe-semver@main
+        uses: choffmeister/git-describe-semver@be6d08a9eaa8704b0c2a687c32fceb955eeeaf6e # v0.5.0
         id: git-describe-semver
         with:
           fallback: v0.0.0
           prerelease-timestamped: true
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: davinci-circom-circuits-artifacts@${{ steps.git-describe-semver.outputs.version }}
           path: |
